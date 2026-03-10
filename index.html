@@ -393,18 +393,35 @@
             transform: translateX(-50%);
         }
 
+                .timeline {
+            position: relative;
+            padding: 2rem 0;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 30px;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: var(--gradient-1);
+        }
+
         .timeline-item {
             display: flex;
-            justify-content: flex-end;
-            padding-right: 50%;
+            justify-content: flex-start;
+            padding-left: 80px;
             position: relative;
-            margin-bottom: 2rem;
+            margin-bottom: 3rem;
         }
 
         .timeline-item:nth-child(even) {
             justify-content: flex-start;
+            padding-left: 80px;
             padding-right: 0;
-            padding-left: 50%;
         }
 
         .timeline-content {
@@ -412,22 +429,24 @@
             padding: 1.5rem;
             border-radius: 12px;
             box-shadow: var(--shadow);
-            max-width: 400px;
-            margin: 0 2rem;
+            width: 100%;
+            max-width: 600px;
             position: relative;
         }
 
         .timeline-date {
             position: absolute;
-            left: 50%;
-            transform: translateX(-50%);
+            left: 0;
+            top: 0;
             background: var(--primary);
             color: white;
             padding: 0.5rem 1rem;
             border-radius: 20px;
             font-weight: 700;
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             white-space: nowrap;
+            transform: translateX(-30px);
+            z-index: 10;
         }
 
         /* Caso práctico */
