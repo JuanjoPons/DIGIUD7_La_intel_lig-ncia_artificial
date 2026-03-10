@@ -9,274 +9,240 @@
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
         body { font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
-        .gradient-bg { background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%); }
-        .card-hover:hover { transform: translateY(-5px); transition: all 0.3s ease; }
-        .sidebar-link:hover { background-color: rgba(59, 130, 246, 0.1); }
-        .analogy-box { border-left: 4px solid #3b82f6; background-color: #eff6ff; }
+        .gradient-bg { background: linear-gradient(135deg, #0f172a 0%, #1e40af 100%); }
+        
+        .video-card {
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            overflow: hidden;
+            border-radius: 1rem;
+            background: #000;
+            border: 1px solid #e2e8f0;
+        }
+        .video-thumbnail {
+            width: 100%;
+            height: auto;
+            display: block;
+            opacity: 0.85;
+            transition: all 0.4s;
+        }
+        .video-card:hover .video-thumbnail {
+            opacity: 0.6;
+            transform: scale(1.03);
+        }
+        .play-button {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 55px;
+            height: 55px;
+            background: rgba(255, 0, 0, 0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+        }
+        .video-card:hover .play-button {
+            background: #ff0000;
+            transform: translate(-50%, -50%) scale(1.15);
+        }
     </style>
 </head>
 <body class="bg-gray-50 text-gray-800">
 
-    <!-- Navigation -->
-    <nav class="sticky top-0 z-50 bg-white shadow-md">
+    <!-- Navegación -->
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-md shadow-sm border-b">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between h-16 items-center">
                 <div class="flex-shrink-0 flex items-center gap-2">
-                    <i class="fas fa-microchip text-blue-600 text-2xl"></i>
-                    <span class="font-bold text-xl tracking-tight">IA Educativa</span>
+                    <i class="fas fa-brain text-blue-600 text-2xl"></i>
+                    <span class="font-bold text-xl tracking-tight text-slate-900">IA Educativa</span>
                 </div>
-                <div class="hidden md:block">
-                    <div class="ml-10 flex items-baseline space-x-4">
-                        <a href="#inicio" class="text-gray-600 hover:text-blue-600 px-3 py-2 font-medium">Inicio</a>
-                        <a href="#contenido" class="text-gray-600 hover:text-blue-600 px-3 py-2 font-medium">Contenido</a>
-                        <a href="#recursos" class="text-gray-600 hover:text-blue-600 px-3 py-2 font-medium">Recursos</a>
-                    </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#inicio" class="text-gray-600 hover:text-blue-600 font-medium">Inicio</a>
+                    <a href="#recursos" class="text-blue-600 font-bold underline underline-offset-4">Videoteca</a>
+                    <a href="#etica" class="text-gray-600 hover:text-blue-600 font-medium">Ética</a>
                 </div>
             </div>
         </div>
     </nav>
 
-    <!-- Hero Section -->
-    <header id="inicio" class="gradient-bg text-white py-20 px-4">
-        <div class="max-w-4xl mx-auto text-center">
-            <h1 class="text-4xl md:text-6xl font-extrabold mb-6">La Inteligencia Artificial</h1>
-            <p class="text-xl md:text-2xl opacity-90">Entendiendo el motor tecnológico del siglo XXI.</p>
+    <!-- Hero -->
+    <header id="inicio" class="gradient-bg text-white py-16 px-4 text-center">
+        <div class="max-w-4xl mx-auto">
+            <h1 class="text-4xl md:text-6xl font-extrabold mb-4 tracking-tight">Unidad 7: Inteligencia Artificial</h1>
+            <p class="text-lg text-blue-100 opacity-90">Contenido audiovisual actualizado para el aula.</p>
         </div>
     </header>
 
-    <div class="max-w-7xl mx-auto px-4 py-12 flex flex-col lg:flex-row gap-8">
+    <main class="max-w-7xl mx-auto px-4 py-12">
         
-        <!-- Sidebar Navigation -->
-        <aside class="lg:w-1/4">
-            <div class="sticky top-24 bg-white p-6 rounded-xl shadow-sm border border-gray-100">
-                <h3 class="font-bold text-lg mb-4 border-b pb-2">Índice</h3>
-                <ul class="space-y-2 text-sm">
-                    <li><a href="#seccion1" class="block p-2 rounded sidebar-link">1. ¿Qué es la IA?</a></li>
-                    <li><a href="#seccion2" class="block p-2 rounded sidebar-link">2. Humana vs. Artificial</a></li>
-                    <li><a href="#seccion3" class="block p-2 rounded sidebar-link">3. ¿Cómo aprende la IA?</a></li>
-                    <li><a href="#seccion4" class="block p-2 rounded sidebar-link">4. Entrenamiento e Idiomas</a></li>
-                    <li><a href="#casopractico" class="block p-2 rounded sidebar-link font-semibold text-blue-600">Caso: AlphaGo</a></li>
-                    <li><a href="#seccion5" class="block p-2 rounded sidebar-link">5. Futuro y Retos</a></li>
-                    <li><a href="#recursos" class="block p-2 rounded sidebar-link">Multimedia y Enlaces</a></li>
-                </ul>
+        <!-- VIDEOTECA PRINCIPAL -->
+        <section id="recursos" class="mb-20">
+            <div class="flex items-center justify-between mb-8">
+                <div>
+                    <h2 class="text-3xl font-bold text-gray-900">Conceptos Fundamentales</h2>
+                    <p class="text-gray-500 mt-1">Fundamentos, sistemas de aprendizaje y evolución.</p>
+                </div>
+                <div class="hidden sm:block bg-blue-100 text-blue-700 px-4 py-2 rounded-full text-sm font-bold">
+                    6 Vídeos de Base
+                </div>
             </div>
-        </aside>
-
-        <!-- Main Content -->
-        <main id="contenido" class="lg:w-3/4 space-y-16">
-
-            <!-- 1. QUÉ ES LA INTELIGENCIA ARTIFICIAL -->
-            <section id="seccion1">
-                <h2 class="text-3xl font-bold text-blue-900 mb-6">1. ¿Qué es la Inteligencia Artificial?</h2>
-                <div class="prose max-w-none text-gray-700 leading-relaxed">
-                    <p class="mb-4">La IA se define habitualmente como la capacidad de artilugios artificiales (como un ordenador) de realizar tareas propias de una inteligencia humana. Aunque hoy en día el concepto está evolucionando hacia sistemas que no necesariamente imitan al humano, sino que optimizan procesos de forma autónoma.</p>
-                    
-                    <h3 class="text-xl font-semibold mt-6 mb-3">1.1. ¿Qué denominamos «inteligencia»?</h3>
-                    <p>Históricamente, la inteligencia se ha ligado a la capacidad de cálculo y memoria. Sin embargo, la inteligencia humana es mucho más: es la facultad de entender, razonar, aprender de la experiencia y resolver problemas complejos en entornos cambiantes.</p>
-
-                    <h3 class="text-xl font-semibold mt-6 mb-3">1.2. Evolución de la Inteligencia Artificial</h3>
-                    <p>Desde los primeros algoritmos de juegos como el ajedrez hasta la pintura de cuadros al estilo de Rembrandt o la conducción autónoma, la IA ha pasado de ser un concepto de ciencia ficción a una herramienta cotidiana que nos rodea en móviles y empresas.</p>
-                </div>
-            </section>
-
-            <!-- 2. INTELIGENCIA HUMANA VS. ARTIFICIAL -->
-            <section id="seccion2">
-                <h2 class="text-3xl font-bold text-blue-900 mb-6">2. Inteligencia Humana vs. Inteligencia Artificial</h2>
-                <div class="grid md:grid-cols-2 gap-6">
-                    <div class="bg-white p-6 rounded-xl border shadow-sm">
-                        <h3 class="font-bold text-xl mb-4 text-blue-600">2.1. Inteligencia Humana</h3>
-                        <ul class="list-disc ml-5 space-y-2">
-                            <li>Multitarea y creativa.</li>
-                            <li>Basada en emociones y conciencia.</li>
-                            <li>Gran capacidad de adaptación a lo inesperado.</li>
-                        </ul>
-                    </div>
-                    <div class="bg-white p-6 rounded-xl border shadow-sm">
-                        <h3 class="font-bold text-xl mb-4 text-purple-600">2.2. Inteligencia Artificial</h3>
-                        <p class="text-sm font-semibold mb-2">Tipos principales:</p>
-                        <ul class="list-disc ml-5 space-y-2">
-                            <li><strong>IA Estrecha (Débil):</strong> Especializada en una sola tarea (ej. filtro de spam).</li>
-                            <li><strong>IA General (Fuerte):</strong> Capaz de realizar cualquier tarea cognitiva humana (aún en desarrollo).</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="analogy-box p-6 mt-8 rounded-lg">
-                    <p class="italic text-blue-800">
-                        <strong>Analogía:</strong> La <strong>IA Estrecha</strong> es como una tostadora: es perfecta para tostar pan, pero no puede aspirar la sala. La <strong>IA General</strong> sería como un asistente humano que sabe usar la tostadora, la aspiradora y decidir qué cocinar.
-                    </p>
-                </div>
-            </section>
-
-            <!-- 3. CÓMO APRENDE LA IA -->
-            <section id="seccion3">
-                <h2 class="text-3xl font-bold text-blue-900 mb-6">3. ¿Cómo aprende la IA?</h2>
-                <p class="mb-6">La IA no se "programa" con reglas para cada situación, sino que aprende a través de los datos.</p>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
                 
-                <div class="space-y-6">
-                    <div class="bg-white p-6 rounded-xl border-l-4 border-green-500 shadow-sm card-hover">
-                        <h3 class="text-xl font-bold mb-2">3.1. Machine Learning (Aprendizaje Automático)</h3>
-                        <p>Utiliza algoritmos que analizan datos y toman decisiones siguiendo árboles de decisión jerárquicos.</p>
-                        <p class="mt-2 text-sm text-gray-500"><strong>Ejemplo:</strong> Un filtro que decide si un correo es spam basándose en palabras clave en orden sucesivo.</p>
-                    </div>
-
-                    <div class="bg-white p-6 rounded-xl border-l-4 border-orange-500 shadow-sm card-hover">
-                        <h3 class="text-xl font-bold mb-2">3.2. Deep Learning (Aprendizaje Profundo)</h3>
-                        <p>Basado en redes neuronales artificiales que imitan el cerebro humano. Analiza múltiples factores de forma simultánea.</p>
-                        <p class="mt-2 text-sm text-gray-500"><strong>Ejemplo:</strong> Reconocimiento facial donde se analizan miles de puntos del rostro al mismo tiempo.</p>
-                    </div>
-                </div>
-            </section>
-
-            <!-- 4. ENTRENAMIENTO -->
-            <section id="seccion4">
-                <h2 class="text-3xl font-bold text-blue-900 mb-6">4. Entrenamiento de la IA</h2>
-                <h3 class="text-xl font-semibold mb-4">4.1. Enfoques de Entrenamiento</h3>
-                <div class="grid md:grid-cols-3 gap-4 mb-8">
-                    <div class="p-4 bg-gray-100 rounded-lg">
-                        <h4 class="font-bold text-blue-700">Supervisado</h4>
-                        <p class="text-sm">Datos etiquetados. "Esto es un gato", "Esto es un perro".</p>
-                    </div>
-                    <div class="p-4 bg-gray-100 rounded-lg">
-                        <h4 class="font-bold text-blue-700">No Supervisado</h4>
-                        <p class="text-sm">La IA busca patrones por sí sola en datos sin etiquetas.</p>
-                    </div>
-                    <div class="p-4 bg-gray-100 rounded-lg">
-                        <h4 class="font-bold text-blue-700">Por Refuerzo</h4>
-                        <p class="text-sm">Aprendizaje por premios y castigos (ensayo y error).</p>
+                <!-- Video 1: Tipos de IA -->
+                <div class="flex flex-col">
+                    <a href="https://www.youtube.com/watch?v=sw8LN2UaNbI" target="_blank" class="video-card group">
+                        <img src="https://img.youtube.com/vi/sw8LN2UaNbI/mqdefault.jpg" alt="Tipos de IA" class="video-thumbnail">
+                        <div class="play-button"><i class="fas fa-play"></i></div>
+                    </a>
+                    <div class="mt-4">
+                        <span class="text-blue-600 text-xs font-bold uppercase tracking-wider">Conceptos</span>
+                        <h4 class="font-bold text-gray-900 leading-tight mt-1">1. Todos los tipos de IA en 5 minutos</h4>
+                        <p class="text-sm text-gray-500 mt-2">Un resumen rápido y claro de las distintas ramas de la IA.</p>
                     </div>
                 </div>
 
-                <h3 class="text-xl font-semibold mb-3">4.2. Algoritmos y Lenguajes</h3>
-                <p>Para construir estos sistemas, se utilizan lenguajes como <strong>Python</strong> (el más popular por sus librerías), R o C++. Los algoritmos pueden ser desde regresiones simples hasta complejas Redes Neuronales Convolucionales.</p>
-            </section>
-
-            <!-- CASO PRÁCTICO -->
-            <section id="casopractico" class="bg-blue-50 p-8 rounded-2xl border-2 border-blue-200">
-                <div class="flex items-center gap-3 mb-4">
-                    <i class="fas fa-lightbulb text-yellow-500 text-3xl"></i>
-                    <h2 class="text-2xl font-bold text-blue-900">Caso Práctico 1: Google y AlphaGo</h2>
-                </div>
-                <p class="mb-4">AlphaGo, desarrollada por DeepMind (Google), fue la primera IA en derrotar a un campeón mundial en el juego de <strong>Go</strong>, un juego mucho más complejo que el ajedrez. </p>
-                <p class="font-medium text-blue-800 underline">¿Cómo lo logró?</p>
-                <p>Utilizó una combinación de <strong>Aprendizaje Profundo</strong> para evaluar posiciones y <strong>Aprendizaje por Refuerzo</strong> jugando millones de partidas contra sí misma para descubrir nuevas estrategias que ningún humano había usado antes.</p>
-            </section>
-
-            <!-- 5. HACIA DÓNDE NOS DIRIGIMOS -->
-            <section id="seccion5">
-                <h2 class="text-3xl font-bold text-blue-900 mb-6">5. ¿Hacia dónde nos dirigimos?</h2>
-                <div class="space-y-6">
-                    <div>
-                        <h3 class="text-xl font-semibold mb-2">5.1. Nuevos Escenarios</h3>
-                        <p>Colaboración estrecha entre humanos y máquinas. Cíborgs (tecnología implantada para mejorar capacidades) y automatización total de sectores como la logística o la medicina diagnóstica.</p>
-                    </div>
-                    <div>
-                        <h3 class="text-xl font-semibold mb-2">5.2. Miedos y Retos</h3>
-                        <ul class="list-disc ml-5 space-y-2 text-gray-700">
-                            <li><strong>Desplazamiento laboral:</strong> La desaparición de empleos rutinarios.</li>
-                            <li><strong>Ética y sesgos:</strong> Algoritmos que discriminan si no están bien entrenados.</li>
-                            <li><strong>Privacidad:</strong> El uso masivo de nuestros datos para alimentar a las IA.</li>
-                        </ul>
+                <!-- Video 2: Introducción a la IA -->
+                <div class="flex flex-col">
+                    <a href="https://www.youtube.com/watch?v=_tA5cinv0U8" target="_blank" class="video-card group">
+                        <img src="https://img.youtube.com/vi/_tA5cinv0U8/mqdefault.jpg" alt="Introducción IA" class="video-thumbnail">
+                        <div class="play-button"><i class="fas fa-play"></i></div>
+                    </a>
+                    <div class="mt-4">
+                        <span class="text-purple-600 text-xs font-bold uppercase tracking-wider">Fundamentos</span>
+                        <h4 class="font-bold text-gray-900 leading-tight mt-1">2. ¿Qué es y cómo funciona la IA?</h4>
+                        <p class="text-sm text-gray-500 mt-2">Explicación detallada sobre los mecanismos de los algoritmos.</p>
                     </div>
                 </div>
-            </section>
 
-            <!-- REPOSITORIO DE RECURSOS -->
-            <section id="recursos" class="border-t pt-12">
-                <h2 class="text-3xl font-bold text-blue-900 mb-8">Repositorio de Recursos Multimedia</h2>
+                <!-- Video 3: Machine Learning -->
+                <div class="flex flex-col">
+                    <a href="https://www.youtube.com/watch?v=HMEjoBnCc9c" target="_blank" class="video-card group">
+                        <img src="https://img.youtube.com/vi/HMEjoBnCc9c/mqdefault.jpg" alt="Machine Learning UM" class="video-thumbnail">
+                        <div class="play-button"><i class="fas fa-play"></i></div>
+                    </a>
+                    <div class="mt-4">
+                        <span class="text-green-600 text-xs font-bold uppercase tracking-wider">Aprendizaje</span>
+                        <h4 class="font-bold text-gray-900 leading-tight mt-1">3. ¿Qué es el Machine Learning?</h4>
+                        <p class="text-sm text-gray-500 mt-2">Conceptos básicos del aprendizaje automático explicados por la UM.</p>
+                    </div>
+                </div>
+
+                <!-- Video 4: Aprendizaje por refuerzo -->
+                <div class="flex flex-col">
+                    <a href="https://www.youtube.com/watch?v=s43-nM6oNhI" target="_blank" class="video-card group">
+                        <img src="https://img.youtube.com/vi/s43-nM6oNhI/mqdefault.jpg" alt="Refuerzo DotCSV" class="video-thumbnail">
+                        <div class="play-button"><i class="fas fa-play"></i></div>
+                    </a>
+                    <div class="mt-4">
+                        <span class="text-orange-600 text-xs font-bold uppercase tracking-wider">Técnica</span>
+                        <h4 class="font-bold text-gray-900 leading-tight mt-1">4. Aprendizaje por Refuerzo</h4>
+                        <p class="text-sm text-gray-500 mt-2">Entendiendo cómo las máquinas aprenden mediante recompensas.</p>
+                    </div>
+                </div>
+
+                <!-- Video 5: Historia de la IA -->
+                <div class="flex flex-col">
+                    <a href="https://www.youtube.com/watch?v=jxhwmbdJc_I" target="_blank" class="video-card group">
+                        <img src="https://img.youtube.com/vi/jxhwmbdJc_I/mqdefault.jpg" alt="Historia IA DotCSV" class="video-thumbnail">
+                        <div class="play-button"><i class="fas fa-play"></i></div>
+                    </a>
+                    <div class="mt-4">
+                        <span class="text-red-600 text-xs font-bold uppercase tracking-wider">Cronología</span>
+                        <h4 class="font-bold text-gray-900 leading-tight mt-1">5. La Historia de la Inteligencia Artificial</h4>
+                        <p class="text-sm text-gray-500 mt-2">Un recorrido desde los orígenes hasta la actualidad de la IA.</p>
+                    </div>
+                </div>
+
+                <!-- Video 6: Futuro y Retos -->
+                <div class="flex flex-col">
+                    <a href="https://www.youtube.com/watch?v=I-EIVlHvHRM" target="_blank" class="video-card group">
+                        <img src="https://img.youtube.com/vi/I-EIVlHvHRM/mqdefault.jpg" alt="Ética IA" class="video-thumbnail">
+                        <div class="play-button"><i class="fas fa-play"></i></div>
+                    </a>
+                    <div class="mt-4">
+                        <span class="text-gray-600 text-xs font-bold uppercase tracking-wider">Perspectiva</span>
+                        <h4 class="font-bold text-gray-900 leading-tight mt-1">6. Futuro: Miedos y Retos</h4>
+                        <p class="text-sm text-gray-500 mt-2">Consideraciones generales sobre el desarrollo tecnológico.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN ÉTICA Y TRABAJO -->
+        <section id="etica">
+            <div class="flex items-center justify-between mb-8 pt-8 border-t border-gray-200">
+                <div>
+                    <h2 class="text-3xl font-bold text-gray-900">Ética e Incidencia Laboral</h2>
+                    <p class="text-gray-500 mt-1">Debates sobre responsabilidad, empleo y sociedad.</p>
+                </div>
+                <div class="hidden sm:block bg-teal-100 text-teal-700 px-4 py-2 rounded-full text-sm font-bold">
+                    Especial Impacto Social
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
                 
-                <h3 class="text-xl font-bold mb-4 flex items-center gap-2"><i class="fas fa-link text-blue-500"></i> Sitios de Interés</h3>
-                <div class="grid md:grid-cols-2 gap-4 mb-10">
-                    <a href="https://quickdraw.withgoogle.com/" target="_blank" class="p-4 border rounded-lg hover:bg-gray-50 flex justify-between items-center group">
-                        <span><strong>Quick, Draw!</strong> - IA de Google que reconoce dibujos</span>
-                        <i class="fas fa-external-link-alt text-gray-400 group-hover:text-blue-500"></i>
+                <!-- Video Ética 1 -->
+                <div class="flex flex-col">
+                    <a href="https://www.youtube.com/watch?v=qtNl6kXJedU" target="_blank" class="video-card group border-teal-200">
+                        <img src="https://img.youtube.com/vi/qtNl6kXJedU/mqdefault.jpg" alt="Ética Laboral" class="video-thumbnail">
+                        <div class="play-button bg-teal-600 hover:bg-teal-700"><i class="fas fa-play"></i></div>
                     </a>
-                    <a href="https://openai.com" target="_blank" class="p-4 border rounded-lg hover:bg-gray-50 flex justify-between items-center group">
-                        <span><strong>OpenAI</strong> - Creadores de ChatGPT y DALL-E</span>
-                        <i class="fas fa-external-link-alt text-gray-400 group-hover:text-blue-500"></i>
-                    </a>
-                    <a href="https://www.deepmind.com" target="_blank" class="p-4 border rounded-lg hover:bg-gray-50 flex justify-between items-center group">
-                        <span><strong>DeepMind</strong> - Investigación de vanguardia en IA</span>
-                        <i class="fas fa-external-link-alt text-gray-400 group-hover:text-blue-500"></i>
-                    </a>
-                    <a href="https://teachablemachine.withgoogle.com/" target="_blank" class="p-4 border rounded-lg hover:bg-gray-50 flex justify-between items-center group">
-                        <span><strong>Teachable Machine</strong> - Entrena tu propia IA</span>
-                        <i class="fas fa-external-link-alt text-gray-400 group-hover:text-blue-500"></i>
-                    </a>
+                    <div class="mt-4">
+                        <span class="text-teal-600 text-xs font-bold uppercase tracking-wider">Responsabilidad</span>
+                        <h4 class="font-bold text-gray-900 leading-tight mt-1">Ética de la IA: ¿Un riesgo necesario?</h4>
+                        <p class="text-sm text-gray-500 mt-2">Exploración de los dilemas morales en la automatización.</p>
+                    </div>
                 </div>
 
-                <h3 class="text-xl font-bold mb-4 flex items-center gap-2"><i class="fab fa-youtube text-red-500"></i> Vídeos Recomendados (Menos de 10 min)</h3>
-                <div class="grid md:grid-cols-3 gap-6">
-                    <!-- Video 1 -->
-                    <div class="bg-white rounded-lg overflow-hidden shadow-sm border">
-                        <div class="bg-gray-200 aspect-video flex items-center justify-center">
-                            <i class="fab fa-youtube text-4xl text-red-600"></i>
-                        </div>
-                        <div class="p-4">
-                            <h4 class="font-bold text-sm">¿Qué es la IA?</h4>
-                            <p class="text-xs text-gray-500 mt-1">Conceptos básicos explicados de forma sencilla.</p>
-                        </div>
-                    </div>
-                    <!-- Video 2 -->
-                    <div class="bg-white rounded-lg overflow-hidden shadow-sm border">
-                        <div class="bg-gray-200 aspect-video flex items-center justify-center">
-                            <i class="fab fa-youtube text-4xl text-red-600"></i>
-                        </div>
-                        <div class="p-4">
-                            <h4 class="font-bold text-sm">Machine Learning vs Deep Learning</h4>
-                            <p class="text-xs text-gray-500 mt-1">Diferencias estructurales en 5 minutos.</p>
-                        </div>
-                    </div>
-                    <!-- Video 3 -->
-                    <div class="bg-white rounded-lg overflow-hidden shadow-sm border">
-                        <div class="bg-gray-200 aspect-video flex items-center justify-center">
-                            <i class="fab fa-youtube text-4xl text-red-600"></i>
-                        </div>
-                        <div class="p-4">
-                            <h4 class="font-bold text-sm">El caso AlphaGo</h4>
-                            <p class="text-xs text-gray-500 mt-1">Resumen del hito histórico de Google.</p>
-                        </div>
-                    </div>
-                    <!-- Video 4 -->
-                    <div class="bg-white rounded-lg overflow-hidden shadow-sm border">
-                        <div class="bg-gray-200 aspect-video flex items-center justify-center">
-                            <i class="fab fa-youtube text-4xl text-red-600"></i>
-                        </div>
-                        <div class="p-4">
-                            <h4 class="font-bold text-sm">Cómo aprende una IA</h4>
-                            <p class="text-xs text-gray-500 mt-1">Explicación del aprendizaje por refuerzo.</p>
-                        </div>
-                    </div>
-                    <!-- Video 5 -->
-                    <div class="bg-white rounded-lg overflow-hidden shadow-sm border">
-                        <div class="bg-gray-200 aspect-video flex items-center justify-center">
-                            <i class="fab fa-youtube text-4xl text-red-600"></i>
-                        </div>
-                        <div class="p-4">
-                            <h4 class="font-bold text-sm">IA y el futuro del trabajo</h4>
-                            <p class="text-xs text-gray-500 mt-1">Retos y oportunidades laborales.</p>
-                        </div>
-                    </div>
-                    <!-- Video 6 -->
-                    <div class="bg-white rounded-lg overflow-hidden shadow-sm border">
-                        <div class="bg-gray-200 aspect-video flex items-center justify-center">
-                            <i class="fab fa-youtube text-4xl text-red-600"></i>
-                        </div>
-                        <div class="p-4">
-                            <h4 class="font-bold text-sm">Ética en la IA</h4>
-                            <p class="text-xs text-gray-500 mt-1">Los peligros de los sesgos algorítmicos.</p>
-                        </div>
+                <!-- Video Ética 2 -->
+                <div class="flex flex-col">
+                    <a href="https://www.youtube.com/watch?v=6ie3OUPcCqs" target="_blank" class="video-card group border-teal-200">
+                        <img src="https://img.youtube.com/vi/6ie3OUPcCqs/mqdefault.jpg" alt="Empleo e IA" class="video-thumbnail">
+                        <div class="play-button bg-teal-600 hover:bg-teal-700"><i class="fas fa-play"></i></div>
+                    </a>
+                    <div class="mt-4">
+                        <span class="text-teal-600 text-xs font-bold uppercase tracking-wider">Mercado Laboral</span>
+                        <h4 class="font-bold text-gray-900 leading-tight mt-1">Cómo la IA transformará el trabajo</h4>
+                        <p class="text-sm text-gray-500 mt-2">Impacto en los empleos actuales y nuevas oportunidades.</p>
                     </div>
                 </div>
-            </section>
 
-        </main>
-    </div>
+                <!-- Video Ética 3 -->
+                <div class="flex flex-col">
+                    <a href="https://www.youtube.com/watch?v=fU4BOgvjQTY" target="_blank" class="video-card group border-teal-200">
+                        <img src="https://img.youtube.com/vi/fU4BOgvjQTY/mqdefault.jpg" alt="Riesgos IA" class="video-thumbnail">
+                        <div class="play-button bg-teal-600 hover:bg-teal-700"><i class="fas fa-play"></i></div>
+                    </a>
+                    <div class="mt-4">
+                        <span class="text-teal-600 text-xs font-bold uppercase tracking-wider">Sociedad</span>
+                        <h4 class="font-bold text-gray-900 leading-tight mt-1">Sesgos y Transparencia</h4>
+                        <p class="text-sm text-gray-500 mt-2">El peligro de los prejuicios algorítmicos en el mundo real.</p>
+                    </div>
+                </div>
 
-    <footer class="bg-gray-900 text-white py-12 mt-20">
-        <div class="max-w-7xl mx-auto px-4 text-center">
-            <p class="opacity-70">&copy; 2024 Guía Educativa de Inteligencia Artificial - Basado en la Unidad 7</p>
-        </div>
+            </div>
+
+            <div class="mt-12 p-6 bg-teal-50 rounded-2xl border border-teal-100 flex items-start gap-4">
+                <i class="fas fa-gavel text-teal-500 mt-1"></i>
+                <p class="text-sm text-teal-900 leading-relaxed">
+                    <strong>Enfoque Ético:</strong> Esta sección complementa la unidad analizando cómo la IA no solo es una herramienta técnica, sino un factor de cambio social y profesional que requiere regulación y pensamiento crítico.
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-slate-900 text-white py-12 mt-20 text-center">
+        <p class="opacity-50 text-sm">Material de Apoyo a la Docencia - Unidad 7</p>
     </footer>
 
 </body>
