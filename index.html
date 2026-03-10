@@ -3,247 +3,1135 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Unidad 7: La Inteligencia Artificial</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>Unidad 7: La Inteligencia Artificial | Recurso Educativo</title>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
-        body { font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
-        .gradient-bg { background: linear-gradient(135deg, #0f172a 0%, #1e40af 100%); }
-        
-        .video-card {
-            position: relative;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            overflow: hidden;
-            border-radius: 1rem;
-            background: #000;
-            border: 1px solid #e2e8f0;
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
         }
-        .video-thumbnail {
+
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1e40af;
+            --secondary: #7c3aed;
+            --accent: #06b6d4;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --shadow: 0 10px 40px rgba(0,0,0,0.1);
+            --shadow-hover: 0 20px 60px rgba(0,0,0,0.15);
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            line-height: 1.7;
+            color: var(--dark);
+            background: var(--light);
+        }
+
+        /* Navegación */
+        nav {
+            position: fixed;
+            top: 0;
             width: 100%;
-            height: auto;
-            display: block;
-            opacity: 0.85;
-            transition: all 0.4s;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            padding: 1rem 0;
         }
-        .video-card:hover .video-thumbnail {
-            opacity: 0.6;
-            transform: scale(1.03);
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
         }
-        .play-button {
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a::after {
+            content: '';
             position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            padding: 6rem 2rem;
+            background: var(--gradient-1);
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            font-weight: 800;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .hero .subtitle {
+            font-size: 1.3rem;
+            opacity: 0.95;
+            margin-bottom: 2rem;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            backdrop-filter: blur(10px);
+        }
+
+        /* Contenedor principal */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Secciones */
+        section {
+            padding: 4rem 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        section:last-of-type {
+            border-bottom: none;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            color: var(--primary-dark);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        h2 .number {
+            background: var(--gradient-1);
+            color: white;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            font-size: 1.5rem;
+            font-weight: 800;
+        }
+
+        h3 {
+            font-size: 1.8rem;
+            color: var(--secondary);
+            margin: 2.5rem 0 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid #e2e8f0;
+        }
+
+        h4 {
+            font-size: 1.3rem;
+            color: var(--dark);
+            margin: 1.5rem 0 0.5rem;
+        }
+
+        p {
+            margin-bottom: 1rem;
+            color: #475569;
+        }
+
+        /* Tarjetas de concepto */
+        .concept-card {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            margin: 1.5rem 0;
+            box-shadow: var(--shadow);
+            border-left: 5px solid var(--primary);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .concept-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .concept-card.purple {
+            border-left-color: var(--secondary);
+        }
+
+        .concept-card.cyan {
+            border-left-color: var(--accent);
+        }
+
+        .concept-card.green {
+            border-left-color: var(--success);
+        }
+
+        .concept-card.orange {
+            border-left-color: var(--warning);
+        }
+
+        /* Idea clave */
+        .key-idea {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            border: 2px solid #f59e0b;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            position: relative;
+        }
+
+        .key-idea::before {
+            content: '💡 IDEA CLAVE';
+            position: absolute;
+            top: -12px;
+            left: 20px;
+            background: #f59e0b;
+            color: white;
+            padding: 0.25rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .key-idea p {
+            margin: 0;
+            color: #92400e;
+            font-weight: 500;
+        }
+
+        /* Tablas comparativas */
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .comparison-table th {
+            background: var(--gradient-1);
+            color: white;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .comparison-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .comparison-table tr:hover {
+            background: #f8fafc;
+        }
+
+        /* Grid de tipos de inteligencia */
+        .intelligence-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .intelligence-type {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .intelligence-type:hover {
+            transform: translateY(-5px);
+        }
+
+        .intelligence-type .icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .intelligence-type h5 {
+            color: var(--primary-dark);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .intelligence-type p {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        /* Esquema de aprendizaje */
+        .learning-schema {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .learning-box {
+            flex: 1;
+            min-width: 200px;
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            position: relative;
+        }
+
+        .learning-box::after {
+            content: '→';
+            position: absolute;
+            right: -20px;
             top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.5rem;
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        .learning-box:last-child::after {
+            display: none;
+        }
+
+        .learning-box h5 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
             left: 50%;
-            transform: translate(-50%, -50%);
-            width: 55px;
-            height: 55px;
-            background: rgba(255, 0, 0, 0.9);
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: var(--gradient-1);
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            display: flex;
+            justify-content: flex-end;
+            padding-right: 50%;
+            position: relative;
+            margin-bottom: 2rem;
+        }
+
+        .timeline-item:nth-child(even) {
+            justify-content: flex-start;
+            padding-right: 0;
+            padding-left: 50%;
+        }
+
+        .timeline-content {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            max-width: 400px;
+            margin: 0 2rem;
+            position: relative;
+        }
+
+        .timeline-date {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--primary);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            white-space: nowrap;
+        }
+
+        /* Caso práctico */
+        .case-study {
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+            color: white;
+            padding: 3rem;
+            border-radius: 20px;
+            margin: 2rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .case-study::before {
+            content: 'CASE STUDY';
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--warning);
+            color: var(--dark);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .case-study h4 {
+            color: white;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .case-study p {
+            color: #cbd5e1;
+        }
+
+        /* Recursos */
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .resource-category {
+            background: white;
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+        }
+
+        .resource-category h4 {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-dark);
+        }
+
+        .resource-list {
+            list-style: none;
+        }
+
+        .resource-list li {
+            margin-bottom: 0.75rem;
+        }
+
+        .resource-list a {
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: color 0.3s;
+        }
+
+        .resource-list a:hover {
+            color: var(--secondary);
+        }
+
+        .resource-list a::before {
+            content: '▶';
+            font-size: 0.8rem;
+            color: var(--accent);
+        }
+
+        /* Preguntas de reflexión */
+        .reflection-box {
+            background: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%);
+            border: 2px solid var(--primary);
+            border-radius: 16px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .reflection-box h4 {
+            color: var(--primary-dark);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .reflection-questions {
+            list-style: none;
+            counter-reset: question;
+        }
+
+        .reflection-questions li {
+            counter-increment: question;
+            margin-bottom: 1rem;
+            padding-left: 2.5rem;
+            position: relative;
+        }
+
+        .reflection-questions li::before {
+            content: counter(question);
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 28px;
+            height: 28px;
+            background: var(--primary);
+            color: white;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: white;
-            font-size: 20px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
-            transition: all 0.3s;
+            font-size: 0.9rem;
+            font-weight: 700;
         }
-        .video-card:hover .play-button {
-            background: #ff0000;
-            transform: translate(-50%, -50%) scale(1.15);
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        footer p {
+            color: #94a3b8;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            h2 {
+                font-size: 1.8rem;
+            }
+
+            .timeline::before {
+                left: 20px;
+            }
+
+            .timeline-item,
+            .timeline-item:nth-child(even) {
+                justify-content: flex-start;
+                padding-left: 60px;
+                padding-right: 0;
+            }
+
+            .timeline-date {
+                left: 20px;
+                transform: translateX(-50%);
+            }
+
+            .learning-box::after {
+                display: none;
+            }
+
+            .nav-links {
+                display: none;
+            }
+        }
+
+        /* Utilidades */
+        .highlight {
+            background: linear-gradient(120deg, #fde047 0%, #fde047 100%);
+            background-repeat: no-repeat;
+            background-size: 100% 40%;
+            background-position: 0 88%;
+            padding: 0 4px;
+            font-weight: 600;
+        }
+
+        .tag {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-right: 0.5rem;
+        }
+
+        .two-columns {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .warning-box {
+            background: #fee2e2;
+            border-left: 4px solid var(--danger);
+            padding: 1.5rem;
+            border-radius: 0 12px 12px 0;
+            margin: 1.5rem 0;
+        }
+
+        .success-box {
+            background: #d1fae5;
+            border-left: 4px solid var(--success);
+            padding: 1.5rem;
+            border-radius: 0 12px 12px 0;
+            margin: 1.5rem 0;
         }
     </style>
 </head>
-<body class="bg-gray-50 text-gray-800">
-
+<body>
     <!-- Navegación -->
-    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-md shadow-sm border-b">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between h-16 items-center">
-                <div class="flex-shrink-0 flex items-center gap-2">
-                    <i class="fas fa-brain text-blue-600 text-2xl"></i>
-                    <span class="font-bold text-xl tracking-tight text-slate-900">IA Educativa</span>
-                </div>
-                <div class="hidden md:flex space-x-8">
-                    <a href="#inicio" class="text-gray-600 hover:text-blue-600 font-medium">Inicio</a>
-                    <a href="#recursos" class="text-blue-600 font-bold underline underline-offset-4">Videoteca</a>
-                    <a href="#etica" class="text-gray-600 hover:text-blue-600 font-medium">Ética</a>
-                </div>
-            </div>
+    <nav>
+        <div class="nav-container">
+            <div class="logo">🧠 IA Educativo</div>
+            <ul class="nav-links">
+                <li><a href="#que-es">¿Qué es?</a></li>
+                <li><a href="#evolucion">Evolución</a></li>
+                <li><a href="#tipos">Tipos de IA</a></li>
+                <li><a href="#aprendizaje">Aprendizaje</a></li>
+                <li><a href="#entrenamiento">Entrenamiento</a></li>
+                <li><a href="#futuro">Futuro</a></li>
+                <li><a href="#recursos">Recursos</a></li>
+            </ul>
         </div>
     </nav>
 
     <!-- Hero -->
-    <header id="inicio" class="gradient-bg text-white py-16 px-4 text-center">
-        <div class="max-w-4xl mx-auto">
-            <h1 class="text-4xl md:text-6xl font-extrabold mb-4 tracking-tight">Unidad 7: Inteligencia Artificial</h1>
-            <p class="text-lg text-blue-100 opacity-90">Contenido audiovisual actualizado para el aula.</p>
+    <header class="hero">
+        <div class="hero-content">
+            <div class="badge">Unidad 7</div>
+            <h1>La Inteligencia Artificial</h1>
+            <p class="subtitle">Descubre cómo las máquinas aprenden, razonan y transforman nuestro mundo</p>
         </div>
     </header>
 
-    <main class="max-w-7xl mx-auto px-4 py-12">
-        
-        <!-- VIDEOTECA PRINCIPAL -->
-        <section id="recursos" class="mb-20">
-            <div class="flex items-center justify-between mb-8">
-                <div>
-                    <h2 class="text-3xl font-bold text-gray-900">Conceptos Fundamentales</h2>
-                    <p class="text-gray-500 mt-1">Fundamentos, sistemas de aprendizaje y evolución.</p>
+    <main class="container">
+        <!-- SECCIÓN 1 -->
+        <section id="que-es">
+            <h2><span class="number">1</span>¿Qué es la Inteligencia Artificial?</h2>
+            
+            <p>La <strong>Inteligencia Artificial (IA)</strong> es la capacidad de sistemas artificiales (como ordenadores) para realizar tareas que normalmente requieren inteligencia humana. No se trata de máquinas que "piensan" como nosotros, sino de sistemas capaces de <span class="highlight">procesar información, aprender de la experiencia y tomar decisiones</span> de forma autónoma.</p>
+
+            <div class="key-idea">
+                <p>La IA ya está presente en nuestra vida cotidiana: desde los filtros de spam hasta los asistentes virtuales como Siri o Alexa, pasando por las recomendaciones de Netflix o Spotify.</p>
+            </div>
+
+            <h3 id="inteligencia">1.1. ¿Qué denominamos «inteligencia»?</h3>
+            
+            <p>La <strong>inteligencia</strong> es una cualidad compleja y difícil de definir. Tradicionalmente se consideraba como una capacidad única y general (medida por el cociente intelectual), pero actualmente se entiende como un <span class="highlight">conjunto de capacidades independientes</span> que cada persona posee en diferente grado.</p>
+
+            <div class="concept-card">
+                <h4>🎯 Definición operativa</h4>
+                <p>La inteligencia es la <strong>capacidad de aprender, razonar, resolver problemas y adaptarse al entorno</strong>. Implica procesar información, aprender de la experiencia, enfrentarse a nuevas situaciones y utilizar el conocimiento de manera efectiva.</p>
+            </div>
+
+            <p>Desde esta perspectiva, no solo los humanos somos inteligentes. <strong>Los animales exhiben formas notables de inteligencia</strong> (uso de herramientas, comunicación, resolución de problemas) y, cada vez más, las máquinas también.</p>
+
+            <h3 id="evolucion">1.2. Evolución de la Inteligencia Artificial</h3>
+
+            <p>El desarrollo de la IA comenzó en los años 50 del siglo XX, cuando el matemático <strong>Alan Turing</strong> propuso crear máquinas que pudieran realizar cualquier tarea igual que un humano. De aquí surgió el famoso <span class="highlight">Test de Turing</span>: una máquina se considera "inteligente" si consigue hacer creer a otros que es una persona.</p>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-date">Años 50-60</div>
+                    <div class="timeline-content">
+                        <h5>Los inicios</h5>
+                        <p>Desarrollo de los primeros ordenadores y lenguajes de programación. Nace el campo de estudio de la IA.</p>
+                    </div>
                 </div>
-                <div class="hidden sm:block bg-blue-100 text-blue-700 px-4 py-2 rounded-full text-sm font-bold">
-                    6 Vídeos de Base
+                <div class="timeline-item">
+                    <div class="timeline-date">Años 80-90</div>
+                    <div class="timeline-content">
+                        <h5>El "invierno" de la IA</h5>
+                        <p>Período de desilusión tras expectativas excesivas. Surgen técnicas de aprendizaje automático tradicional.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">Años 90-2000</div>
+                    <div class="timeline-content">
+                        <h5>La era de Internet</h5>
+                        <p>El uso masivo de la web genera grandes cantidades de datos. Surge el algoritmo PageRank de Google.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">Años 2010</div>
+                    <div class="timeline-content">
+                        <h5>El boom del Deep Learning</h5>
+                        <p>Avances en redes neuronales y aprendizaje profundo permiten reconocimiento de imágenes y procesamiento de lenguaje natural.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">Años 2020</div>
+                    <div class="timeline-content">
+                        <h5>La revolución ChatGPT</h5>
+                        <p>Surgimiento de modelos de lenguaje masivos. La IA se vuelve accesible para el público general.</p>
+                    </div>
                 </div>
             </div>
-            
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                
-                <!-- Video 1: Tipos de IA -->
-                <div class="flex flex-col">
-                    <a href="https://www.youtube.com/watch?v=sw8LN2UaNbI" target="_blank" class="video-card group">
-                        <img src="https://img.youtube.com/vi/sw8LN2UaNbI/mqdefault.jpg" alt="Tipos de IA" class="video-thumbnail">
-                        <div class="play-button"><i class="fas fa-play"></i></div>
-                    </a>
-                    <div class="mt-4">
-                        <span class="text-blue-600 text-xs font-bold uppercase tracking-wider">Conceptos</span>
-                        <h4 class="font-bold text-gray-900 leading-tight mt-1">1. Todos los tipos de IA en 5 minutos</h4>
-                        <p class="text-sm text-gray-500 mt-2">Un resumen rápido y claro de las distintas ramas de la IA.</p>
-                    </div>
-                </div>
 
-                <!-- Video 2: Introducción a la IA -->
-                <div class="flex flex-col">
-                    <a href="https://www.youtube.com/watch?v=_tA5cinv0U8" target="_blank" class="video-card group">
-                        <img src="https://img.youtube.com/vi/_tA5cinv0U8/mqdefault.jpg" alt="Introducción IA" class="video-thumbnail">
-                        <div class="play-button"><i class="fas fa-play"></i></div>
-                    </a>
-                    <div class="mt-4">
-                        <span class="text-purple-600 text-xs font-bold uppercase tracking-wider">Fundamentos</span>
-                        <h4 class="font-bold text-gray-900 leading-tight mt-1">2. ¿Qué es y cómo funciona la IA?</h4>
-                        <p class="text-sm text-gray-500 mt-2">Explicación detallada sobre los mecanismos de los algoritmos.</p>
-                    </div>
-                </div>
+            <div class="reflection-box">
+                <h4>🤔 Piensa un momento...</h4>
+                <ul class="reflection-questions">
+                    <li>¿Has interactuado alguna vez con un chatbot sin saber si era una persona o una máquina?</li>
+                    <li>¿Qué diferencia fundamental existe entre una calculadora y un sistema de IA moderno?</li>
+                </ul>
+            </div>
+        </section>
 
-                <!-- Video 3: Machine Learning -->
-                <div class="flex flex-col">
-                    <a href="https://www.youtube.com/watch?v=HMEjoBnCc9c" target="_blank" class="video-card group">
-                        <img src="https://img.youtube.com/vi/HMEjoBnCc9c/mqdefault.jpg" alt="Machine Learning UM" class="video-thumbnail">
-                        <div class="play-button"><i class="fas fa-play"></i></div>
-                    </a>
-                    <div class="mt-4">
-                        <span class="text-green-600 text-xs font-bold uppercase tracking-wider">Aprendizaje</span>
-                        <h4 class="font-bold text-gray-900 leading-tight mt-1">3. ¿Qué es el Machine Learning?</h4>
-                        <p class="text-sm text-gray-500 mt-2">Conceptos básicos del aprendizaje automático explicados por la UM.</p>
-                    </div>
-                </div>
+        <!-- SECCIÓN 2 -->
+        <section id="tipos">
+            <h2><span class="number">2</span>Inteligencia Humana vs. Inteligencia Artificial</h2>
 
-                <!-- Video 4: Aprendizaje por refuerzo -->
-                <div class="flex flex-col">
-                    <a href="https://www.youtube.com/watch?v=s43-nM6oNhI" target="_blank" class="video-card group">
-                        <img src="https://img.youtube.com/vi/s43-nM6oNhI/mqdefault.jpg" alt="Refuerzo DotCSV" class="video-thumbnail">
-                        <div class="play-button"><i class="fas fa-play"></i></div>
-                    </a>
-                    <div class="mt-4">
-                        <span class="text-orange-600 text-xs font-bold uppercase tracking-wider">Técnica</span>
-                        <h4 class="font-bold text-gray-900 leading-tight mt-1">4. Aprendizaje por Refuerzo</h4>
-                        <p class="text-sm text-gray-500 mt-2">Entendiendo cómo las máquinas aprenden mediante recompensas.</p>
-                    </div>
-                </div>
+            <p>El desarrollo de la IA persigue dotar a las máquinas de capacidad para realizar tareas que requieren inteligencia humana. Pero, <span class="highlight">¿qué entendemos exactamente por "inteligencia humana"?</span></p>
 
-                <!-- Video 5: Historia de la IA -->
-                <div class="flex flex-col">
-                    <a href="https://www.youtube.com/watch?v=jxhwmbdJc_I" target="_blank" class="video-card group">
-                        <img src="https://img.youtube.com/vi/jxhwmbdJc_I/mqdefault.jpg" alt="Historia IA DotCSV" class="video-thumbnail">
-                        <div class="play-button"><i class="fas fa-play"></i></div>
-                    </a>
-                    <div class="mt-4">
-                        <span class="text-red-600 text-xs font-bold uppercase tracking-wider">Cronología</span>
-                        <h4 class="font-bold text-gray-900 leading-tight mt-1">5. La Historia de la Inteligencia Artificial</h4>
-                        <p class="text-sm text-gray-500 mt-2">Un recorrido desde los orígenes hasta la actualidad de la IA.</p>
-                    </div>
-                </div>
+            <h3>2.1. Tipos de inteligencia humana</h3>
 
-                <!-- Video 6: Futuro y Retos -->
-                <div class="flex flex-col">
-                    <a href="https://www.youtube.com/watch?v=I-EIVlHvHRM" target="_blank" class="video-card group">
-                        <img src="https://img.youtube.com/vi/I-EIVlHvHRM/mqdefault.jpg" alt="Ética IA" class="video-thumbnail">
-                        <div class="play-button"><i class="fas fa-play"></i></div>
-                    </a>
-                    <div class="mt-4">
-                        <span class="text-gray-600 text-xs font-bold uppercase tracking-wider">Perspectiva</span>
-                        <h4 class="font-bold text-gray-900 leading-tight mt-1">6. Futuro: Miedos y Retos</h4>
-                        <p class="text-sm text-gray-500 mt-2">Consideraciones generales sobre el desarrollo tecnológico.</p>
-                    </div>
+            <p>Según la teoría de <strong>Howard Gardner</strong>, la inteligencia no es una única capacidad, sino un conjunto de <strong>inteligencias múltiples</strong> independientes:</p>
+
+            <div class="intelligence-grid">
+                <div class="intelligence-type">
+                    <div class="icon">🗣️</div>
+                    <h5>Lingüística</h5>
+                    <p>Dominio del lenguaje verbal y escrito. Escritores, periodistas, políticos.</p>
+                </div>
+                <div class="intelligence-type">
+                    <div class="icon">🔢</div>
+                    <h5>Matemática-lógica</h5>
+                    <p>Razonamiento lógico y resolución de problemas. Científicos, ingenieros.</p>
+                </div>
+                <div class="intelligence-type">
+                    <div class="icon">🎨</div>
+                    <h5>Espacial</h5>
+                    <p>Observación y generación de imágenes. Arquitectos, pintores, escaquistas.</p>
+                </div>
+                <div class="intelligence-type">
+                    <div class="icon">🎵</div>
+                    <h5>Musical</h5>
+                    <p>Ritmo e interpretación musical. Músicos, compositores.</p>
+                </div>
+                <div class="intelligence-type">
+                    <div class="icon">🏃</div>
+                    <h5>Corporal-cinestésica</h5>
+                    <p>Control del movimiento. Deportistas, bailarines, actores.</p>
+                </div>
+                <div class="intelligence-type">
+                    <div class="icon">🌱</div>
+                    <h5>Naturalista</h5>
+                    <p>Relación con el entorno natural. Biólogos, geógrafos.</p>
+                </div>
+                <div class="intelligence-type">
+                    <div class="icon">👥</div>
+                    <h5>Interpersonal</h5>
+                    <p>Comprensión de los demás. Profesores, psicólogos, líderes.</p>
+                </div>
+                <div class="intelligence-type">
+                    <div class="icon">🧘</div>
+                    <h5>Intrapersonal</h5>
+                    <p>Comprensión de uno mismo. Filósofos, terapeutas.</p>
+                </div>
+            </div>
+
+            <h3>2.2. Tipos de inteligencia artificial</h3>
+
+            <p>Al igual que existen diferentes tipos de inteligencia humana, la IA también se clasifica según su <strong>capacidad y alcance</strong>:</p>
+
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Característica</th>
+                        <th>IA Estrecha (Débil)</th>
+                        <th>IA General (Fuerte)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Definición</strong></td>
+                        <td>Sistemas diseñados para <strong>tareas específicas</strong></td>
+                        <td>Capaz de realizar <strong>cualquier tarea cognitiva humana</strong></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Alcance</strong></td>
+                        <td>Limitada a su ámbito de entrenamiento</td>
+                        <td>Versátil; aprende y razona de forma autónoma</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Estado actual</strong></td>
+                        <td>✅ Es la que usamos hoy en día</td>
+                        <td>🔮 Sigue siendo un desafío (teórica/futurista)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Ejemplos</strong></td>
+                        <td>Reconocimiento facial, filtros de spam, traductores, motores de búsqueda</td>
+                        <td>Un sistema con consciencia y comprensión global (no existe aún)</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="key-idea">
+                <p><strong>ChatGPT es IA estrecha, no general:</strong> Aunque parece muy capaz, solo está entrenada para procesar y generar lenguaje. No puede conducir un coche, reconocer objetos en una imagen o tocar un instrumento musical.</p>
+            </div>
+
+            <div class="two-columns">
+                <div class="concept-card purple">
+                    <h4>🤖 Ejemplo: Chatbot tradicional</h4>
+                    <p>Si preguntas sobre el tiempo, responde con el pronóstico meteorológico. <strong>Solo eso.</strong></p>
+                </div>
+                <div class="concept-card cyan">
+                    <h4>🚀 Ejemplo: Chatbot avanzado</h4>
+                    <p>Además del tiempo, podría preguntarte si quieres que cree una alarma más temprana porque hay previsión de lluvia y el tráfico será lento.</p>
                 </div>
             </div>
         </section>
 
-        <!-- SECCIÓN ÉTICA Y TRABAJO -->
-        <section id="etica">
-            <div class="flex items-center justify-between mb-8 pt-8 border-t border-gray-200">
-                <div>
-                    <h2 class="text-3xl font-bold text-gray-900">Ética e Incidencia Laboral</h2>
-                    <p class="text-gray-500 mt-1">Debates sobre responsabilidad, empleo y sociedad.</p>
+        <!-- SECCIÓN 3 -->
+        <section id="aprendizaje">
+            <h2><span class="number">3</span>¿Cómo aprende la IA?</h2>
+
+            <p>La <strong>capacidad de aprendizaje</strong> es fundamental para definir la inteligencia. Una máquina que consideramos "inteligente" debe poder <span class="highlight">mejorar su rendimiento mediante la experiencia</span>, sin necesidad de ser reprogramada para cada situación nueva.</p>
+
+            <div class="key-idea">
+                <p>Los programadores crean <strong>algoritmos</strong> (instrucciones) que ayudan a la máquina a entender cómo tomar decisiones y cómo aprender para mejorar ese proceso.</p>
+            </div>
+
+            <h3>3.1. El aprendizaje automático o Machine Learning</h3>
+
+            <div class="concept-card">
+                <h4>🌳 ¿Cómo funciona?</h4>
+                <p>Utiliza algoritmos que analizan datos y toman decisiones siguiendo un <strong>árbol de decisión</strong>. Es como un juego de "¿Quién es quién?" donde la máquina va descartando opciones mediante preguntas sucesivas.</p>
+            </div>
+
+            <p><strong>Ejemplo práctico:</strong> Spotify o YouTube recomiendan música analizando tus preferencias previas mediante un árbol de decisiones:</p>
+
+            <div class="learning-schema">
+                <div class="learning-box">
+                    <h5>Paso 1</h5>
+                    <p>¿Prefieres música clásica o actual?</p>
+                    <span class="tag">Descarta una rama</span>
                 </div>
-                <div class="hidden sm:block bg-teal-100 text-teal-700 px-4 py-2 rounded-full text-sm font-bold">
-                    Especial Impacto Social
+                <div class="learning-box">
+                    <h5>Paso 2</h5>
+                    <p>¿Música rápida o lenta?</p>
+                    <span class="tag">Refina más</span>
+                </div>
+                <div class="learning-box">
+                    <h5>Paso 3</h5>
+                    <p>¿Artistas internacionales o hispanos?</p>
+                    <span class="tag">Decisión final</span>
                 </div>
             </div>
 
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                
-                <!-- Video Ética 1 -->
-                <div class="flex flex-col">
-                    <a href="https://www.youtube.com/watch?v=qtNl6kXJedU" target="_blank" class="video-card group border-teal-200">
-                        <img src="https://img.youtube.com/vi/qtNl6kXJedU/mqdefault.jpg" alt="Ética Laboral" class="video-thumbnail">
-                        <div class="play-button bg-teal-600 hover:bg-teal-700"><i class="fas fa-play"></i></div>
-                    </a>
-                    <div class="mt-4">
-                        <span class="text-teal-600 text-xs font-bold uppercase tracking-wider">Responsabilidad</span>
-                        <h4 class="font-bold text-gray-900 leading-tight mt-1">Ética de la IA: ¿Un riesgo necesario?</h4>
-                        <p class="text-sm text-gray-500 mt-2">Exploración de los dilemas morales en la automatización.</p>
-                    </div>
-                </div>
-
-                <!-- Video Ética 2 -->
-                <div class="flex flex-col">
-                    <a href="https://www.youtube.com/watch?v=6ie3OUPcCqs" target="_blank" class="video-card group border-teal-200">
-                        <img src="https://img.youtube.com/vi/6ie3OUPcCqs/mqdefault.jpg" alt="Empleo e IA" class="video-thumbnail">
-                        <div class="play-button bg-teal-600 hover:bg-teal-700"><i class="fas fa-play"></i></div>
-                    </a>
-                    <div class="mt-4">
-                        <span class="text-teal-600 text-xs font-bold uppercase tracking-wider">Mercado Laboral</span>
-                        <h4 class="font-bold text-gray-900 leading-tight mt-1">Cómo la IA transformará el trabajo</h4>
-                        <p class="text-sm text-gray-500 mt-2">Impacto en los empleos actuales y nuevas oportunidades.</p>
-                    </div>
-                </div>
-
-                <!-- Video Ética 3 -->
-                <div class="flex flex-col">
-                    <a href="https://www.youtube.com/watch?v=fU4BOgvjQTY" target="_blank" class="video-card group border-teal-200">
-                        <img src="https://img.youtube.com/vi/fU4BOgvjQTY/mqdefault.jpg" alt="Riesgos IA" class="video-thumbnail">
-                        <div class="play-button bg-teal-600 hover:bg-teal-700"><i class="fas fa-play"></i></div>
-                    </a>
-                    <div class="mt-4">
-                        <span class="text-teal-600 text-xs font-bold uppercase tracking-wider">Sociedad</span>
-                        <h4 class="font-bold text-gray-900 leading-tight mt-1">Sesgos y Transparencia</h4>
-                        <p class="text-sm text-gray-500 mt-2">El peligro de los prejuicios algorítmicos en el mundo real.</p>
-                    </div>
-                </div>
-
+            <div class="warning-box">
+                <strong>Limitación:</strong> El Machine Learning tradicional funciona bien con datos estructurados, pero no procesa simultáneamente múltiples tipos de información (imágenes, sonido, texto) como hace el cerebro humano.
             </div>
 
-            <div class="mt-12 p-6 bg-teal-50 rounded-2xl border border-teal-100 flex items-start gap-4">
-                <i class="fas fa-gavel text-teal-500 mt-1"></i>
-                <p class="text-sm text-teal-900 leading-relaxed">
-                    <strong>Enfoque Ético:</strong> Esta sección complementa la unidad analizando cómo la IA no solo es una herramienta técnica, sino un factor de cambio social y profesional que requiere regulación y pensamiento crítico.
-                </p>
+            <h3>3.2. El aprendizaje profundo o Deep Learning</h3>
+
+            <div class="concept-card purple">
+                <h4>🧠 Redes Neuronales Artificiales</h4>
+                <p>Crea una <strong>"xarxa neuronal artificial"</strong> inspirada en el funcionamiento del cerebro humano. Capaz de aprender y tomar decisiones inteligentes por sí misma, analizando datos de forma combinada y multidimensional.</p>
+            </div>
+
+            <p><strong>La gran diferencia:</strong> Mientras el Machine Learning sigue pasos jerárquicos y descarta opciones, el <span class="highlight">Deep Learning combina TODAS las decisiones simultáneamente</span>, como hace nuestro cerebro.</p>
+
+            <div class="success-box">
+                <strong>Ventaja clave:</strong> El Deep Learning puede procesar datos no estructurados (imágenes, voz, texto) simultáneamente, permitiendo aplicaciones como conducción autónoma, generación de imágenes y procesamiento de lenguaje natural.
+            </div>
+
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Aspecto</th>
+                        <th>Machine Learning</th>
+                        <th>Deep Learning</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Estructura</td>
+                        <td>Árbol de decisión jerárquico</td>
+                        <td>Red neuronal multicapa</td>
+                    </tr>
+                    <tr>
+                        <td>Datos</td>
+                        <td>Requiere datos estructurados</td>
+                        <td>Procesa datos no estructurados</td>
+                    </tr>
+                    <tr>
+                        <td>Procesamiento</td>
+                        <td>Secuencial (paso a paso)</td>
+                        <td>Paralelo y multidimensional</td>
+                    </tr>
+                    <tr>
+                        <td>Ejemplos</td>
+                        <td>Recomendaciones de productos, detección de spam</td>
+                        <td>ChatGPT, conducción autónoma, reconocimiento facial</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- SECCIÓN 4 -->
+        <section id="entrenamiento">
+            <h2><span class="number">4</span>Entrenamiento de la IA</h2>
+
+            <p>Tanto el Machine Learning como el Deep Learning necesitan <strong>entrenar</strong> la IA: exponerla a multitud de datos para que aprenda, se equivoque y vuelva a aprender de sus errores.</p>
+
+            <h3>4.1. Enfoques de entrenamiento</h3>
+
+            <p>Existen <strong>tres enfoques principales</strong> para enseñar a una máquina:</p>
+
+            <div class="concept-card">
+                <h4>📚 Aprendizaje supervisado</h4>
+                <p>La máquina se entrena mostrándole <strong>datos etiquetados</strong> (entrada + respuesta correcta).</p>
+                <p><strong>Ejemplo:</strong> Para enseñar a identificar spam, se muestran miles de emails clasificados como "spam" o "no spam". La IA aprende los patrones que caracterizan cada categoría.</p>
+            </div>
+
+            <div class="concept-card purple">
+                <h4>🔍 Aprendizaje no supervisado</h4>
+                <p>La máquina examina <strong>datos sin etiquetar</strong> y busca similitudes o patrones por sí misma.</p>
+                <p><strong>Ejemplo:</strong> Un sistema que agrupa clientes por hábitos de compra similares, sin que nadie le haya dicho previamente qué grupos existen.</p>
+            </div>
+
+            <div class="concept-card green">
+                <h4>🎮 Aprendizaje por refuerzo</h4>
+                <p>Basado en <strong>ensayo y error</strong>. El sistema recibe "recompensas" por aciertos y "castigos" por errores.</p>
+                <p><strong>Ejemplo:</strong> Una IA aprendiendo a jugar ajedrez. Gana puntos por victorias y pierde por derrotas, ajustando su estrategia con cada partida.</p>
+            </div>
+
+            <h3>4.2. Algoritmos y lenguajes de programación</h3>
+
+            <p>Un <strong>algoritmo</strong> es una secuencia de pasos o instrucciones que describen cómo realizar una tarea. Según el algoritmo que queramos implementar, utilizaremos un <strong>lenguaje de programación</strong> u otro.</p>
+
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Lenguaje</th>
+                        <th>Desarrolladores activos</th>
+                        <th>Usos principales</th>
+                        <th>Características</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Python</strong></td>
+                        <td>7 millones</td>
+                        <td>IA, IoT, análisis de datos</td>
+                        <td>Accesible, diseñado para grandes cantidades de datos</td>
+                    </tr>
+                    <tr>
+                        <td><strong>JavaScript</strong></td>
+                        <td>10,7 millones</td>
+                        <td>Web, nube, IoT</td>
+                        <td>Muy versátil, ejecuta en navegadores</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Java</strong></td>
+                        <td>7,1 millones</td>
+                        <td>Móvil, IoT, nube, PC</td>
+                        <td>Muy usado para apps Android</td>
+                    </tr>
+                    <tr>
+                        <td><strong>C/C++</strong></td>
+                        <td>5,4 millones</td>
+                        <td>Videojuegos, PC, IoT, RV</td>
+                        <td>Complejo y potente, control total del hardware</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- CASO PRÁCTICO -->
+            <div class="case-study">
+                <h4>Google y AlphaGo</h4>
+                <p><strong>AlphaGo</strong> es un programa de IA desarrollado por DeepMind (subsidiaria de Google) que en 2016 derrotó al campeón mundial de Go, Lee Sedol, en una serie histórica de cinco partidas.</p>
+                <p style="margin-top: 1rem;"><strong>¿Cómo lo logró?</strong></p>
+                <p>Combinó <strong>aprendizaje profundo</strong> con <strong>aprendizaje por refuerzo</strong>:</p>
+                <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                    <li>Observó millones de partidas de expertos humanos</li>
+                    <li>Jugó millones de partidas contra sí mismo</li>
+                    <li>Desarrolló estrategias nunca vistas por humanos</li>
+                </ul>
+                <p style="margin-top: 1rem; font-style: italic;">Este hito demostró que la IA podía superar a los humanos en juegos de estrategia complejos, abriendo nuevas posibilidades en medicina, ciencia e ingeniería.</p>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 5 -->
+        <section id="futuro">
+            <h2><span class="number">5</span>¿Hacia dónde nos dirigimos?</h2>
+
+            <p>La capacidad de aprendizaje de la IA está en <strong>constante expansión</strong> y su límite es difícil de predecir. Los expertos hipotetizan diversos escenarios futuros.</p>
+
+            <h3>5.1. Nuevos escenarios</h3>
+
+            <div class="concept-card cyan">
+                <h4>🤝 Colaboración hombre-máquina</h4>
+                <p>La IA procesa grandes cantidades de datos con rapidez y realiza tareas específicas con eficiencia, mientras que los humanos aportamos <strong>intuición, creatividad y comprensión contextual</strong>.</p>
+            </div>
+
+            <div class="concept-card">
+                <h4>🔧 Fusión hombre-máquina (Cíborgs)</h4>
+                <p>Integración de <strong>implantes electrónicos, prótesis o microchips</strong> que mejoran capacidades físicas y psíquicas. La máquina no estaría fuera, sino <span class="highlight">formando parte de nosotros</span>.</p>
+                <p style="margin-top: 0.5rem; font-size: 0.9rem; color: var(--gray);">Ejemplo futurista: Un trasplante dental capaz de detectar calorías o alérgenos en los alimentos.</p>
+            </div>
+
+            <div class="concept-card purple">
+                <h4>⚡ La singularidad tecnológica</h4>
+                <p>Momento hipotético en que la IA podría <strong>programarse a sí misma de manera autónoma</strong>, mejorándose continuamente a un ritmo exponencial. Surgiría una <strong>superinteligencia</strong> que superaría a los humanos en todo.</p>
+            </div>
+
+            <h3>5.2. Miedos y retos</h3>
+
+            <div class="warning-box">
+                <h4>⚠️ Preocupaciones éticas y sociales</h4>
+                <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                    <li><strong>Destrucción de empleos:</strong> Automatización de tareas administrativas, análisis de datos, atención al cliente...</li>
+                    <li><strong>Pérdida de autenticidad:</strong> ¿Son válidas las obras de arte creadas por IA? ¿Quién es el autor?</li>
+                    <li><strong>Privacidad y seguridad:</strong> Uso masivo de datos personales para entrenar sistemas</li>
+                    <li><strong>Desinformación:</strong> Generación de contenido falso indetectable (deepfakes)</li>
+                </ul>
+            </div>
+
+            <div class="success-box">
+                <h4>✅ Visiones optimistas</h4>
+                <p>Como dice Ray Kurzweil: <em>"No es que la IA nos vaya a desplazar. Nos va a mejorar. Ya lo hace."</em> La tecnología siempre ha sido una espada de doble filo: el fuego nos mantuvo calientes y cocinó nuestra comida... pero también quemó nuestras casas.</p>
+            </div>
+
+            <div class="reflection-box">
+                <h4>🌍 Reflexión final</h4>
+                <ul class="reflection-questions">
+                    <li>¿Crees que la IA limitará o impulsará más la creatividad humana?</li>
+                    <li>¿Debería haber regulaciones sobre el uso de la IA en el ámbito artístico?</li>
+                    <li>¿Qué habilidades humanas crees que nunca podrán automatizarse?</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- RECURSOS -->
+        <section id="recursos" style="background: #f1f5f9; margin: 0 -2rem; padding: 4rem 2rem;">
+            <div class="container">
+                <h2 style="justify-content: center;"><span class="number" style="background: var(--gradient-2);">📚</span>Recursos Digitales</h2>
+                <p style="text-align: center; margin-bottom: 2rem;">Amplía tu conocimiento con estos materiales seleccionados</p>
+
+                <div class="resources-grid">
+                    <div class="resource-category">
+                        <h4>🎬 Caso AlphaGo</h4>
+                        <ul class="resource-list">
+                            <li><a href="https://www.youtube.com/watch?v=jxhwmbdJc_I" target="_blank">AlphaGo: La película documental</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="resource-category">
+                        <h4>🧠 Conceptos clave</h4>
+                        <ul class="resource-list">
+                            <li><a href="https://www.youtube.com/watch?v=_tA5cinv0U8" target="_blank">¿Qué es la IA?</a></li>
+                            <li><a href="https://www.youtube.com/watch?v=sw8LN2UaNbI" target="_blank">Machine Learning explicado</a></li>
+                            <li><a href="https://www.youtube.com/watch?v=HMEjoBnCc9c" target="_blank">Deep Learning simplificado</a></li>
+                            <li><a href="https://www.youtube.com/watch?v=s43-nM6oNhI" target="_blank">Redes neuronales</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="resource-category">
+                        <h4>⚖️ Trabajo y ética</h4>
+                        <ul class="resource-list">
+                            <li><a href="https://www.youtube.com/watch?v=qtNl6kXJedU" target="_blank">El futuro del trabajo</a></li>
+                            <li><a href="https://www.youtube.com/watch?v=6ie3OUPcCqs" target="_blank">Ética en la IA</a></li>
+                            <li><a href="https://www.youtube.com/watch?v=fU4BOgvjQTY" target="_blank">Impacto social</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="resource-category">
+                        <h4>🛠️ Herramientas prácticas</h4>
+                        <ul class="resource-list">
+                            <li><a href="https://chatgpt.com/" target="_blank">ChatGPT</a> - Asistente conversacional</li>
+                            <li><a href="https://www.midjourney.com/home" target="_blank">Midjourney</a> - Generación de imágenes</li>
+                            <li><a href="https://teachablemachine.withgoogle.com/" target="_blank">Teachable Machine</a> - Experimenta con ML</li>
+                            <li><a href="https://www.futuretools.io/" target="_blank">Future Tools</a> - Directorio de herramientas IA</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="key-idea" style="margin-top: 3rem;">
+                    <p style="text-align: center; font-size: 1.1rem;"><strong>Consejo práctico:</strong> La mejor manera de entender la IA es experimentando con ella. Prueba ChatGPT, crea imágenes con Midjourney o entrena tu propio modelo con Teachable Machine.</p>
+                </div>
             </div>
         </section>
     </main>
 
-    <footer class="bg-slate-900 text-white py-12 mt-20 text-center">
-        <p class="opacity-50 text-sm">Material de Apoyo a la Docencia - Unidad 7</p>
+    <footer>
+        <p>Unidad 7: La Inteligencia Artificial | Material educativo</p>
+        <p style="margin-top: 0.5rem; font-size: 0.9rem;">Basado en el cuaderno de trabajo del ciclo formativo</p>
     </footer>
-
 </body>
 </html>
